@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parts :: head('Регистрация')}"></head>
+<body>
+<header th:replace="~{parts :: bar}"></header>
+<main class="card narrow">
+<h1>Регистрация</h1>
+<p class="warning" th:if="${message}" th:text="${message}"></p>
+<form th:action="@{/register}" method="post">
+    <label>Фамилия и имя<input name="name" maxlength="80" required></label>
+    <label>Логин<input name="login" placeholder="Латиница, от 3 символов" maxlength="32" required></label>
+    <label>Пароль<input type="password" name="password" minlength="6" placeholder="От 6 символов" required></label>
+    <label>Повтор пароля<input type="password" name="repeat" required></label>
+    <div class="line">
+        <label><input type="radio" name="role" value="STUDENT" checked> Студент</label>
+        <label><input type="radio" name="role" value="TEACHER"> Преподаватель</label>
+    </div>
+    <button class="primary">Зарегистрироваться</button>
+</form>
+<a href="/login">Вернуться ко входу</a>
+</main>
+</body></html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parts :: head('Мои ведомости')}"></head>
+<body>
+<header th:replace="~{parts :: bar}"></header>
+<main class="wrap">
+<div class="line between">
+    <h1>Мои ведомости</h1>
+    <a class="button primary" href="/teacher/new" th:if="${actor.isTeacher()}">+ Создать ведомость</a>
+</div>
+<p class="notice" th:if="${notice}" th:text="${notice}"></p>
+<p class="card" th:if="${items.empty}" th:text="${actor.isTeacher() ? 'Создайте первую ведомость для группы.' : 'Пока нет доступных ведомостей. Сообщите преподавателю свой логин, чтобы он добавил вас.'}"></p>
+<div class="scroll" th:unless="${items.empty}">
+<table>
+<thead><tr><th>№</th><th>Предмет</th><th>Группа</th><th>Владелец</th><th>Студентов</th><th>Действия</th></tr></thead>
+<tbody><tr th:each="s,i : ${items}">
+    <td th:text="${start + i.count}"></td>
+    <td><a th:href="@{/sheet/{id}(id=${s.id})}" th:text="${s.subject}"></a></td>
+    <td th:text="${s.group}"></td><td th:text="${s.owner}"></td><td th:text="${s.rows.size()}"></td>
+    <td><div class="line">
+        <a class="button" th:href="@{/sheet/{id}(id=${s.id})}">Открыть</a>
+        <th:block th:if="${actor.isTeacher() and actor.login() == s.owner}">
+            <a class="button" th:href="@{/teacher/{id}/edit(id=${s.id})}">Изменить</a>
+            <form method="post" th:action="@{/teacher/{id}(id=${s.id})}" onsubmit="return confirm('Удалить ведомость со всеми оценками?')">
+                <input type="hidden" name="version" th:value="${s.version}">
+                <button class="danger" name="action" value="delete">Удалить</button>
+            </form>
+        </th:block>
+    </div></td>
+</tr></tbody></table>
+</div>
+<nav th:replace="~{parts :: pager}"></nav>
+</main>
+</body></html>

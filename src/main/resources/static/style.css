@@ -1,0 +1,67 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f5f7fc; color: #172443; font: 15px/1.5 "Segoe UI", Arial, sans-serif }
+a { color: #213fb2; text-decoration: none; font-weight: 600 }
+a:hover { text-decoration: underline }
+.wrap { width: min(1190px,94%); margin: auto }
+header { background: #142b88; color: white; margin-bottom: 36px; padding: 18px 0 }
+header .wrap, .between { justify-content: space-between }
+header a { color: white }
+.brand, .line, nav { display: flex; align-items: center; gap: 10px }
+.brand { font-size: 19px; letter-spacing: -.4px }
+.role { border-radius: 20px; background: #ffffff21; padding: 4px 11px; font-size: 13px }
+button, .button, input, select {
+    font: inherit; background: white; color: inherit; border: 1px solid #c9d1e4;
+    border-radius: 7px; padding: 9px 13px; max-width: 100%
+}
+button, .button { font-weight: 600; cursor: pointer; white-space: nowrap; color: #223f9f }
+button:hover, .button:hover { background: #edf2ff; text-decoration: none }
+button:disabled { opacity: .5; cursor: default }
+.exit { color: white; border-color: #ffffff60; background: transparent }
+.exit:hover { background: #ffffff21 }
+.primary { background: #2446c3; color: white; border-color: #2446c3 }
+.primary:hover { background: #122f9e }
+.danger, .cross { color: #ac2739; border-color: #ebc7cf }
+.danger:hover, .cross:hover { background: #fff1f3 }
+.cross { padding: 0 5px; font-size: 19px; background: transparent; border: 0 }
+h1 { font-size: 28px; letter-spacing: -.7px; margin: 20px 0; overflow-wrap: anywhere }
+.card, .scroll { border-radius: 14px; background: white; border: 1px solid #dfe4f0; box-shadow: 0 5px 22px #17244308 }
+.card { padding: 32px }
+.narrow { width: min(440px,94%); margin: 5vh auto; text-align: center }
+.narrow h1 { margin-top: 0 }
+label { text-align: left; display: block; font-weight: 600; margin-bottom: 16px }
+label input:not([type=radio]):not([type=checkbox]), .narrow button { width: 100%; margin-top: 6px }
+.narrow button { margin-bottom: 16px }
+.narrow .line, nav { justify-content: center; gap: 20px }
+input:focus, select:focus { outline: 2px solid #6187f2 }
+.scroll { overflow: auto }
+table { width: 100%; border-collapse: collapse; text-align: left }
+th { background: #e9eef9; font-size: 14px }
+td, th { padding: 15px; border-bottom: 1px solid #e1e6f0; overflow-wrap: anywhere }
+td:first-child, .hint, small, nav { color: #586986 }
+td:first-child { width: 54px }
+td:last-child { width: 1% }
+td .button, td button { font-size: 14px; padding: 6px 12px }
+.grid td, .grid th { text-align: center; padding: 10px; border-right: 1px solid #e1e6f0; min-width: 70px }
+.grid :is(th,td):nth-child(2) { min-width: 170px; text-align: left }
+.grid input { width: 100px; text-align: center; padding: 7px; max-width: none }
+.grid td:nth-child(2) input { width: 175px; text-align: left }
+.grid .line { justify-content: center; gap: 3px }
+small { display: block; margin-top: 3px }
+.mine, .warning { background: #fff4bb }
+.notice, .warning { padding: 11px 16px; border-radius: 8px }
+.notice { color: #166042; background: #e1f6ed }
+.toolbar, header .line, .between { flex-wrap: wrap }
+.toolbar { gap: 18px }
+.toolbar select { max-width: 245px }
+nav { margin: 24px auto }
+@media(max-width: 640px) {
+    .toolbar .line { flex-wrap: wrap }
+    .between { margin-bottom: 16px }
+    .card { padding: 20px }
+    .role { display: none }
+}
+.sharing { text-align: left; border: 1px solid #c9d1e4; border-radius: 8px; margin: 0 0 12px; max-height: 235px; overflow: auto }
+.sharing legend { font-weight: 600 }
+.sharing label { font-weight: 400; margin: 6px 0; overflow-wrap: anywhere }
+.sharing input { accent-color: #2446c3 }
+.sharing .hint { margin: 5px 0 12px; font-size: 14px }

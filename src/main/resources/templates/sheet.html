@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parts :: head(${sheet.subject})}"></head>
+<body>
+<header th:replace="~{parts :: bar}"></header>
+<main class="wrap" th:with="edit=${actor.isTeacher()}">
+    <a href="/">← К списку ведомостей</a>
+    <div class="line between">
+        <h1 th:text="${sheet.subject}"></h1>
+        <strong th:text="|Группа ${sheet.group} · Студентов ${sheet.rows.size()}|"></strong>
+    </div>
+    <p class="notice" th:if="${notice}" th:text="${notice}"></p>
+    <p class="warning" th:unless="${edit}">Только просмотр. Ваша строка выделена жёлтым.</p>
+    <form method="post" th:action="@{/teacher/{id}(id=${sheet.id})}" id="grid">
+        <div th:if="${edit}">
+            <input type="hidden" name="version" th:value="${sheet.version}">
+            <input type="hidden" name="page" th:value="${page}">
+            <div class="line toolbar">
+                <button class="primary" name="action" value="save">Сохранить</button>
+                <div class="line">
+                    <input name="title" placeholder="Название работы" aria-label="Название столбца" maxlength="40">
+                    <button name="action" value="column">+ Столбец</button>
+                </div>
+                <div class="line">
+                    <select name="student" aria-label="Студент">
+                        <option value="" th:text="${students.empty ? 'Нет новых студентов' : 'Выберите студента'}"></option>
+                        <option th:each="s : ${students}" th:value="${s.login()}" th:text="|${s.name()} (${s.login()})|"></option>
+                    </select>
+                    <button name="action" value="row" th:disabled="${students.empty}">+ Строка</button>
+                </div>
+            </div>
+            <p class="hint">Имена, названия работ и оценки можно менять прямо в таблице. Перед переходом на другую страницу сохраните изменения.</p>
+        </div>
+        <div class="scroll">
+        <table class="grid">
+            <thead><tr>
+                <th>№</th><th>Студент</th>
+                <th th:each="col,c : ${sheet.columns}">
+                    <div class="line" th:if="${edit}">
+                        <input th:name="|col${c.index}|" th:value="${col}" maxlength="40" aria-label="Работа" required>
+                        <button class="cross" title="Удалить столбец" name="action" th:value="|dropCol:${c.index}|" onclick="return confirm('Удалить столбец с оценками?')">×</button>
+                    </div>
+                    <span th:unless="${edit}" th:text="${col}"></span>
+                </th>
+                <th th:if="${edit}">Действия</th>
+            </tr></thead>
+            <tbody><tr th:each="row,i : ${items}" th:with="n=${start + i.index}" th:classappend="${actor.login() == row.login} ? 'mine'">
+                <td th:text="${n + 1}"></td>
+                <td>
+                    <input th:if="${edit}" th:name="|name${n}|" th:value="${row.name}" aria-label="Имя" maxlength="80" required>
+                    <small th:if="${edit}" th:text="${row.login}"></small>
+                    <span th:unless="${edit}" th:text="${row.name}"></span>
+                </td>
+                <td th:each="grade,c : ${row.grades}">
+                    <input th:if="${edit}" th:name="|g${n}_${c.index}|" th:aria-label="|${row.name}, ${sheet.columns[c.index]}|" th:value="${grade}" maxlength="24">
+                    <span th:unless="${edit}" th:text="${grade}"></span>
+                </td>
+                <td th:if="${edit}">
+                    <button class="danger" name="action" th:value="|dropRow:${n}|" onclick="return confirm('Удалить строку и закрыть студенту доступ?')">Удалить</button>
+                </td>
+            </tr></tbody>
+        </table>
+        </div>
+        <p th:if="${items.empty}">Добавьте строку, выбрав зарегистрированного студента.</p>
+    </form>
+    <nav th:replace="~{parts :: pager}"></nav>
+</main>
+</body></html>

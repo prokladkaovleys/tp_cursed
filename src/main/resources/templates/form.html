@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parts :: head('Редактор')}"></head>
+<body>
+<header th:replace="~{parts :: bar}"></header>
+<main class="card narrow">
+<h1 th:text="${sheet.owner == null ? 'Новая ведомость' : 'Изменить ведомость'}"></h1>
+<form method="post" th:action="${sheet.owner == null} ? @{/teacher/new} : @{/teacher/{id}(id=${sheet.id})}">
+    <input type="hidden" name="version" th:value="${sheet.version}">
+    <label>Предмет<input name="subject" maxlength="100" th:value="${sheet.subject}" required></label>
+    <label>Группа<input name="group" maxlength="24" th:value="${sheet.group}" required></label>
+    <fieldset class="sharing">
+        <legend>Преподаватели с доступом</legend>
+        <p class="hint" th:if="${teachers.empty}">Других преподавателей пока нет. Их можно добавить после регистрации.</p>
+        <p class="hint" th:unless="${teachers.empty}">Отмеченные преподаватели смогут менять строки, столбцы и оценки.</p>
+        <label th:each="t : ${teachers}">
+            <input type="checkbox" name="editors" th:value="${t.login()}" th:checked="${sheet.editors.contains(t.login())}">
+            <span th:text="|${t.name()} (${t.login()})|"></span>
+        </label>
+    </fieldset>
+    <button class="primary" name="action" value="edit">Сохранить</button>
+</form>
+<a href="/">Отмена</a>
+</main>
+</body></html>

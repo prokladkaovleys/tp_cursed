@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parts :: head('Вход')}"></head>
+<body>
+<header th:replace="~{parts :: bar}"></header>
+<main class="card narrow">
+<h1>Вход в систему</h1>
+<p class="warning" th:if="${param.error}">Проверьте логин и пароль.</p>
+<p class="notice" th:if="${param.registered}">Регистрация завершена. Войдите в систему.</p>
+<p th:if="${param.logout}">Вы вышли из системы.</p>
+<form th:action="@{/login}" method="post">
+    <label>Логин<input name="username" autocomplete="username" required autofocus></label>
+    <label>Пароль<input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="primary">Войти</button>
+</form>
+<p>Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+</main>
+</body></html>

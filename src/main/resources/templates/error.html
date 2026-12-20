@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{parts :: head('Ошибка')}"></head>
+<body>
+<header th:replace="~{parts :: bar}"></header>
+<main class="card narrow">
+<h1 th:text="${status == 409 ? 'Ведомость уже изменена' : 'Операция не выполнена'}"></h1>
+<p th:if="${status == 409}">Другой преподаватель или вы в другой вкладке уже сохранили изменения. Ваша версия устарела. Откройте ведомость заново и проверьте оценки.</p>
+<p th:if="${status == 403}">Доступ запрещён или сеанс закончился. Проверьте права и войдите снова.</p>
+<p th:if="${status == 404}">Страница не найдена. Возможно, ведомость удалена.</p>
+<p th:if="${status == null}" th:text="${message}"></p>
+<p th:if="${status != null and status != 409 and status != 403 and status != 404}" th:text="|Код ошибки ${status}. Проверьте данные и повторите попытку.|"></p>
+<a href="/">На главную</a>
+</main>
+</body></html>
